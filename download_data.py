@@ -2,38 +2,61 @@ import urllib.request
 import xarray as xr
 import os
 
-# Download summer data from 1995 to 2025
-for year in range(1995, 2026):
-    for month in ["06", "07", "08"]:
+# Study period
+years = range(1995, 2026)
+months = ["06", "07", "08"]
+
+# Study region
+south = 40
+north = 41
+west = -87.5
+east = -86.5
+
+# Temperature variables
+variables = ["tavg", "tmax"]
+
+# Data source
+base_url = "https://www.ncei.noaa.gov/thredds/fileServer/nclimgrid-daily/"
+
+for year in years:
+    for month in months:
 
         date = str(year) + month
         print(date)
 
-        # Download data
-        url = f"https://www.ncei.noaa.gov/thredds/fileServer/nclimgrid-daily/{year}/ncdd-{date}-grd-scaled.nc"
+        # Create file name and URL
+        file_name = "ncdd-" + date + "-grd-scaled.nc"
+        url = base_url + str(year) + "/" + file_name
 
-        file = f"data/{date}.nc"
-        region_file = f"data/region_{date}.nc"
+        # Local files
+        file = "data/" + date + ".nc"
+        region_file = "data/region_" + date + ".nc"
 
+        # Skip existing regional data
         if os.path.exists(region_file):
             continue
 
+        # Download data
         if not os.path.exists(file):
             urllib.request.urlretrieve(url, file)
 
-        # Read data
+        # Open data
         ds = xr.open_dataset(file)
 
         # Select the study region
-        region = ds.sel(lat=slice(40, 41),
-                        lon=slice(-87.5, -86.5))
+        region = ds.sel(
+            lat=slice(south, north),
+            lon=slice(west, east)
+        )
 
-        # Select temperature variables
-        region = region[["tavg", "tmax"]]
+        # Select variables
+        region = region[variables]
 
-        # Save data
+        # Save regional data
         region.to_netcdf(region_file)
 
+        # Close and remove original data
         ds.close()
         os.remove(file)
+
 print("Done")
