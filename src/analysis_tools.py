@@ -1,12 +1,13 @@
-#Calculate the average temperature across the region.
 def regional_mean(data):
+    """Calculate the average temperature across the region."""
 
     result = data.mean(dim=["lat", "lon"])
 
     return result
 
-#Calculate the average summer temperature for each year.
+
 def annual_mean(data):
+    """Calculate the average summer temperature for each year."""
 
     yearly_data = data.groupby("time.year")
 
@@ -14,8 +15,9 @@ def annual_mean(data):
 
     return result
 
- #Count hot days in each year.
+
 def count_hot_days(data, threshold=35):
+    """Count hot days in each year."""
 
     if threshold < 0:
         raise ValueError("Threshold must be non-negative")
