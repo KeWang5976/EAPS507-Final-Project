@@ -13,27 +13,27 @@ from 1995 to 2025?
 
 ## Data
 
-Source: NOAA nClimGrid-Daily
-Years: 1995-2025
-Months: June, July, and August
-Latitude: 40 to 41 degrees
-Longitude: -87.5 to -86.5 degrees
-Variables: tavg and tmax
-Units: degrees Celsius
-Spatial resolution: approximately 5 km
-Temporal resolution: daily
+-Source: NOAA nClimGrid-Daily
+-Years: 1995-2025
+-Months: June, July, and August
+-Latitude: 40 to 41 degrees
+-Longitude: -87.5 to -86.5 degrees
+-Variables: tavg and tmax
+-Units: degrees Celsius
+-Spatial resolution: approximately 5 km
+-Temporal resolution: daily
 
 Data source:
 https://www.ncei.noaa.gov/products/land-based-station/nclimgrid-daily
 
 ## Project Files
 
-download_data.py: Download and subset the data.
-notebooks/: Main data analysis notebook.
-src/: Functions used in the analysis.
-tests/: Unit tests for the functions.
-figures/: Three scientific figures.
-data/: Regional temperature data.
+-download_data.py: Download and subset the data.
+-notebooks/: Main data analysis notebook.
+-src/: Functions used in the analysis.
+-tests/: Unit tests for the functions.
+-figures/: Three scientific figures.
+-data/: Regional temperature data.
 
 ## How to Run
 
